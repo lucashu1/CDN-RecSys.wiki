@@ -1,6 +1,4 @@
-# CDN-RecSys Wiki/Blog Thing
-
-Honestly, why would anyone read this? I know I wouldn't. I'll still write it, anyway.
+Thanks for reading
 
 ## Introduction
 This summer, I was lucky enough to be invited to [Tsinghua University's Network and Big Data Technology R&D Center](http://cdn.riit.tsinghua.edu.cn) as a part of USC Viterbi's Research Abroad program. During my six weeks in China, I spent the weekdays working full-time in the lab, and the weekends exploring places like the Great Wall at Huanghuacheng, the Terracotta Army Museum in Xi'an, and the Panda Research Base in Chengdu -- all the while having some of the best (and spiciest) food of my life.
