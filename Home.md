@@ -22,8 +22,9 @@ My first step, knowing almost nothing about recommender systems except for the 3
 
 ### Next Steps
 * Feature engineering
-* More data
+* Try different models (deep learning?)
+* **More data**
 
 ## Conclusion
 
-Promising first-step. More work needs to be done.
+Promising first-step! Lots more work to be done.
