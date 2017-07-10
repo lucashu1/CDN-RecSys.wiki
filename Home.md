@@ -15,12 +15,12 @@ My first step, knowing almost nothing about recommender systems except for the 3
 5. Evaluate RecSys models
 6. Write-up results
 
-### Findings
+### Findings:
 * Meaningful learning in warm-start and cold-start scenarios
 * ICP features were valuable
 * CDN features need some tweaking
 
-### Next Steps
+### Next Steps:
 * Feature engineering
 * Try different models (deep learning?)
 * **More data**
