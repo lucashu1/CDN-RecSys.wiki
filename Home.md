@@ -100,16 +100,20 @@ It was reassuring to see, however, that adding the ICP features to the model did
 
 The biggest benefit to adding the ICP features, however, turned out to be in the **cold-start** scenario. After evaluating the model's performance in the separate warm-start and cold-start test scenarios, I found that in the warm-start case, adding the ICP features to the base model produced only a small increase in p@5 performance (from 0.159833 to 0.160669). In the cold-start scenarios, though adding the ICP features increased the model's p@5 from 0.152239 to 0.155224), for a performance boost of 2%. (I know, still a pretty small boost -- but better than nothing, right?)
 
-This seems to make sense because in the cold-start case, in which the recommender system hasn't seen the user's behavior at all before, all the collaborative filtering algorithm can really do is suggest the most popular items to that user, which may or may not result in helpful recommendations. If we factor in the user's features, however, we allow the model to find similar users, and then use those similar users' purchasing decisions to generate more personalized recommendations for the new user.
+This result was somewhat expected because in the cold-start case, in which the recommender system hasn't seen the user's behavior at all before, all the collaborative filtering algorithm can really do is suggest the most popular items to that user, which may or may not result in helpful recommendations. If we factor in the user's features, however, we allow the model to find similar users, and then use those similar users' purchasing decisions to generate more personalized recommendations for the new user.
 
 This is a good thing because it means that even if you're a new user, our model will be able to do more than simply show you a New York Times best seller list. (I wonder what's topping "Hardcover Fiction" these days?)
 
-### 6. Next Steps
+### 6. Potential Next Steps
 
-* Extra feature engineering
-* Try different models (deep learning?)
-* **More data**
+If I had more time, I would want to do some extra feature engineering to see if I could pull some meaningful CDN features from the raw data. Perhaps I just transformed the current data wrong; perhaps I need to consider completely different data altogether. Either way, it'd be nice to see some performance jump from adding in features to help characterize each CDN provider.
+
+I would also want to see if different models could perform any better than LightFM did in this case. It's possible that creating a more customized CDN-recommendation model that takes CDN performance (e.g. latency, reliability, DNS resolve times, etc.) into account may perform better in the real world. Deep learning seems to all the rage these days, too, so maybe it would be possible to use deep learning to create a new recommendation model as [many others already seem to have done](http://bdsc.lab.uic.edu/docs/survey-critique-deep.pdf).
+
+Finally, and most importantly, I would want to acquire some **more data** before turning this into a more finalized project, or even an academic paper. The current dataset included about 2,000 unique ICPs and only 40 unique CDNs -- likely not enough information to be all that helpful in the real world. Since the researchers in Nanjing who collected the data that I used seemed to have used some sort of web crawler to navigate around the Chinese internet, perhaps it would be possible to do something similar for the worldwide web, and not just within China. The head professor of the lab, Prof. Yin Hao, seemed to think that collecting data from the U.S., which has many more CDNs services available, would produce a lot more meaningful results.
 
 ## Conclusion
 
-Promising first-step! Lots more work to be done.
+I recognize that this project, as well as my own understanding of recommender systems, still has a ways to go; but viewed in terms of a learning experience and not in terms of some sort of CS competition, keeping in mind that I knew almost nothing about recommender systems my first day in the program, I feel that it's been pretty amazing. (It's also exposed me to a lot of other really cool concepts like latent vector representations, which makes me want to learn a lot more about ideas like word2vec.) 
+
+I'm still not completely sure if I'll continue to work on this project in the future. Regardless, I think it's been a great first step toward starting to work on more professional research projects.
