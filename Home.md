@@ -11,7 +11,9 @@
 ## Introduction
 This summer, I was lucky enough to be invited to [Tsinghua University's Network and Big Data Technology R&D Center](http://cdn.riit.tsinghua.edu.cn) as a part of USC Viterbi's Research Abroad program. During my six weeks in China, I spent the weekdays working full-time in the lab, and the weekends exploring places like the Great Wall at Huanghuacheng, the Terracotta Army Museum in Xi'an, and the Panda Research Base in Chengdu -- all the while having some of the best food of my life.
 
-As the name of the research lab would suggest, much of the work in the lab was focused on topics like computer networking (including content delivery networks, or CDNs) and distributed computing, with some additional work in data science and machine learning. While our research projects during the six-week program didn't necessarily have to fall within one of these categories, it made sense to me when my partner/host student suggested that I try my hand at creating a recommender system for CDN selection as my project. The basic motivation was that although there were relatively few CDN providers about a decade ago, there are so many content delivery services out there now that it can be hard for internet content providers (ICPs, i.e. websites) to know which one(s) to pick.
+As the name of the research lab would suggest, much of the work in the lab was focused on topics like computer networking (including content delivery networks, or CDNs) and distributed computing, with some additional work in data science and machine learning. While our research projects during the six-week program didn't necessarily have to fall within one of these categories, it seemed to make sense to me when my partner/host student suggested that I try my hand at creating a recommender system for CDN selection as my project, by viewing internet content providers (ICPs, i.e. websites) as users and CDN providers as items. 
+
+The basic motivation was that although there were relatively few CDN providers about a decade ago, there are so many content delivery services out there now that it can be hard for ICPs to know which one(s) to pick. Perhaps by finding similar websites and seeing which CDNs they are currently using, we would be able to generate meaningful recommendations for which CDN the website in question should use.
 
 My partner said that he knew some researchers over in Nanjing that might have a dataset that could be applied to this problem, and that he would try to get it to me within a few weeks. Even though I knew practically nothing about CDNs going into the project, I decided that it still seemed like a pretty exciting problem to work on.
 
@@ -81,13 +83,26 @@ Finally, I went back and analyzed the train-test split to see which `test` users
 
 ### 5. Results
 
-* Meaningful learning in warm-start and cold-start scenarios
-* ICP features were valuable
-* CDN features need some tweaking
+When all was said and done, and the scikit-optimize commands had all finished doing their thing, here are the optimal p@5 scores that I got for each model:
+
+* No features (pure CF): 0.157105
+* ICP features only: **0.158713** (top score)
+* CDN features only: 0.157105
+* All ICP/CDN features: 0.157641
+
+There are a couple key takeaways here. First, notice that the CDN features provided **zero** performance boost to the pure CF model. In fact, when we remove the CDN features from the all-features model, we actually see a sizable **increase** in performance! That probably means that I didn't do a very good job on my part of selecting characteristic features for the CDNs, or simply that there wasn't much of a pattern at all within the CDN features, which would make them more empty noise than anything else.
+
+It was reassuring to see, however, that adding the ICP features to the model did indeed produce a noticeable increase in performance from the base model. This means that the ICP features I selected were adding some valuable information to the model, and helping the model generate more accurate CDN recommendations based on the website characteristics.
 
 <p align="center">
 <img src="https://github.com/lucashu1/CDN-RecSys/blob/master/icp_features_only.png?raw=true" alt="ICP Features Only Learning Curve" width="60%"/>
 </p>
+
+The biggest benefit to adding the ICP features, however, turned out to be in the **cold-start** scenario. After evaluating the model's performance in the separate warm-start and cold-start test scenarios, I found that in the warm-start case, adding the ICP features to the base model produced only a small increase in p@5 performance (from 0.159833 to 0.160669). In the cold-start scenarios, though adding the ICP features increased the model's p@5 from 0.152239 to 0.155224), for a performance boost of 2%. (I know, still a pretty small boost -- but better than nothing, right?)
+
+This seems to make sense because in the cold-start case, in which the recommender system hasn't seen the user's behavior at all before, all the collaborative filtering algorithm can really do is suggest the most popular items to that user, which may or may not result in helpful recommendations. If we factor in the user's features, however, we allow the model to find similar users, and then use those similar users' purchasing decisions to generate more personalized recommendations for the new user.
+
+This is a good thing because it means that even if you're a new user, our model will be able to do more than simply show you a New York Times best seller list. (I wonder what's topping "Hardcover Fiction" these days?)
 
 ### 6. Next Steps
 
