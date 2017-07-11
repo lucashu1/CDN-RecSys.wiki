@@ -38,13 +38,13 @@ It was certainly a lot to take in, but after a while, I felt that I had gained e
 A couple weeks in, my partner let me know that he had received most of the data from the folks in Nanjing in .csv format (about 3GB total). It appeared to be data that was mostly collected from a web crawler that was visiting a bunch of Chinese websites and storing a bunch of information like what CDNs the websites used, how many bytes of text/images/video were on each webpage, and CDN-quality of service statistics like DNS resolution times, packet loss, etc. Since there's already plenty of research on measuring CDN performance, all I really needed were the ICP (internet content provider)-CDN interactions for implicit feedback, as well as some information on the ICPs and CDNs that I could turn into user and item features (to create a hybrid recommendation model).
 
 <p align="center">
-<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/dataset_example.png?raw=true" width="55%" align="middle" alt="Dataset Example Screenshot"/>
+<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/dataset_example.png?raw=true" width="65%" align="middle" alt="Dataset Example Screenshot"/>
 </p>
 
 With the help of [Pandas](https://pandas.pydata.org) (and Google Translate, since all the documentation for the data was in Chinese), I went through the important data tables and kept track of which ICPs used which CDNs (which I turned into an implicit feedback interactions matrix), along with some auxiliary information to use as my user/item content features. The features I kept were: 
 
-* For ICPs (users): ICP name (unique ID), Industry, Total bytes of text, Total bytes of images, Total bytes of video
-* For CDNs (items): CDN code (unique ID), CDN type (free/commercial), Number of CDN IP addresses
+* For **ICPs** (users): ICP name (unique ID), Industry, Total bytes of text, Total bytes of images, Total bytes of video
+* For **CDNs** (items): CDN code (unique ID), CDN type (free/commercial), Number of CDN IP addresses
 
 For the quantitative features, I divided each user/item into bins based on quartiles, and then used sklearn's DictVectorizer to turn all these features into one-hot encodings. Each ICP/CDN would be represented by an n-dimensional binary vector indicating which features were applicable to that ICP/CDN.
 
@@ -60,27 +60,34 @@ After installing this library, all I really had to do to create my models was to
 
 Since I wanted to see if adding the ICP and CDN features actually helped generate more useful recommendations, I went ahead and created 4 different recommendation models:
 
-* Pure CF: No features
-* Hybrid: ICP features only
-* Hybrid: CDN features only
-* Hybrid: All ICP/CDN features
-
-For each model, I used [scikit-optimize](https://scikit-optimize.github.io) to run a smart hyperparameter search to get the best performance possible. (This turned out to be way more efficient than a plain grid search.) 
+* Pure CF: **No features**
+* Hybrid: **ICP features** only
+* Hybrid: **CDN features** only
+* Hybrid: **All** ICP/CDN features 
 
 The next section will talk about how I evaluated each of these models to find out which one performed the best.
 
 ### 4. Model Evaluation
 
-* Train-test split
-* Metrics: p@5 (because 5 is less than 6 but bigger than 4), AUC
-* Compare models
-* Warm-cold split
+To create an unbiased sample of interactions with which to test the different recommendation models, I had randomly selected 20% of the interactions from the interactions matrix and moved them into a separate `test` array, keeping the remaining 80% in a `train` array (which, as the name suggests, was used to train each of the recommendation models).
+
+I selected two main metrics for evaluating the performance of the models:
+* Precision at k (**p@k**): the fraction of the top-k suggestions that turned out to be known positives. (For my project, I picked k=5 because 5 is less than 6 but bigger than 4.)
+* AUROC (**AUC** score): the probability that if we randomly draw a positive and a negative sample, our model will rank the positive sample above the negative one
+
+For each of the 4 models, I then used [scikit-optimize](https://scikit-optimize.github.io) to run a smart hyperparameter search to get the best p@5 possible. (This turned out to be way more efficient than a plain grid search.) I then compared the optimal p@5 scores between each model to see which one performed the best. This would also tell me how much of a performance boost I could get by adding each group of features (ICP or CDN) to the base model (pure CF).
+
+Finally, I went back and analyzed the train-test split to see which `test` users were warm-start (i.e. already had some interactions in the training set) and which `test` users were cold-start (i.e. no interactions in the training set/completely new to the model). This would allow me to see how the best-performing model did in both warm-start and cold-start scenarios. (Typically, cold-start scenarios are much more difficult for collaborative filtering models to tackle, since they rely heavily on user behavior to generate predictions.)
 
 ### 5. Results
 
 * Meaningful learning in warm-start and cold-start scenarios
 * ICP features were valuable
 * CDN features need some tweaking
+
+<p align="center">
+<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/icp_features_only.png?raw=true" alt="ICP Features Only Learning Curve" width="60%"/>
+</p>
 
 ### 6. Next Steps
 
