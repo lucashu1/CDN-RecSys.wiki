@@ -116,4 +116,4 @@ Finally, and most importantly, I would want to acquire some **more data** before
 
 I recognize that this project, as well as my own understanding of recommender systems, still has a ways to go -- but viewed in terms of a learning experience and not in terms of some sort of CS competition, keeping in mind that I knew almost nothing about recommender systems my first day in the program, I feel that it's been pretty amazing. (It's also exposed me to a lot of other really cool concepts like latent vector representations, which makes me want to learn a lot more about ideas like word2vec.) 
 
-I'm still not completely sure if I'll continue to work on this project in the future; but either way, I think it's been great in terms of preparing me to work on more professional research projects. All things considered, this feels like a pretty good first step!
+I'm still not completely sure if I'll continue to work on this project in the future; but either way, I think it's been great in terms of preparing me to work on more professional research projects. All things considered, this project has felt like a pretty good first step!
