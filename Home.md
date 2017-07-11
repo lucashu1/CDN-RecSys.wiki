@@ -81,11 +81,11 @@ I selected two main metrics for evaluating the performance of the models:
 
 For each of the 4 models, I then used [scikit-optimize](https://scikit-optimize.github.io) to run a smart hyperparameter search to get the best p@5 possible. (The Bayesian optimization approach turned out to be way more efficient than a plain grid search.) I then compared the optimal p@5 scores between each model to see which one performed the best. This would also tell me how much of a performance boost I could get by adding each group of features (ICP or CDN) to the base model (pure CF).
 
-Finally, I went back and analyzed the train-test split to see which `test` users were warm-start (i.e. already had some interactions in the training set) and which `test` users were cold-start (i.e. no interactions in the training set/completely new to the model). This would allow me to see how the best-performing model did in both warm-start and cold-start scenarios. (Typically, cold-start scenarios are much more difficult for collaborative filtering models to tackle, since they rely heavily on user behavior to generate predictions.)
+Finally, I went back and analyzed the train-test split to see which `test` users were warm-start (i.e. already had some interactions in the training set) and which `test` users were cold-start (i.e. no interactions in the training set/completely new to the model), and then used this information to further split the `test` array into separate `test_warm` and `test_cold` interactions matrices. This would allow me to later see how the recommendations model did in both warm-start and cold-start scenarios. (Typically, cold-start scenarios are much more difficult for collaborative filtering models to tackle, since they rely heavily on user behavior to generate predictions.)
 
 ### 5. Results
 
-When all was said and done, and the scikit-optimize commands had all finished doing their thing, here are the optimal p@5 scores that I got for each model:
+When all was said and done, and the scikit-optimize commands had all finished doing their thing, here are the optimal overall test p@5 scores that I got for each model:
 
 * No features (pure CF): 0.157105
 * ICP features only: **0.158713** (top score)
