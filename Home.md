@@ -48,8 +48,22 @@ In the end, I had an interactions matrix (with ICPs as rows and CDNs as columns)
 
 ### 3. Creating the Recommendation Models
 
-* Pure CF
-* Hybrid models
+I knew that having to write the code for the recommender systems by hand would have been a huge pain. Thankfully, Maciej Kula, the author of the LightFM hybrid recommendation algorithm whose paper I linked earlier, created a [Python library](https://github.com/lyst/lightfm) with implementations of his algorithm ready to go. Essentially, what this algorithm does is instead of just learning latent vector representations for each user/item (as is the case in traditional MF-based collaborative filtering), LightFM learns latent vector representations for user/item *metadata* (i.e. features/tags). Then, you get the total representation for a user/item by summing over each of its features' latent vectors. (For example, if you wanted to get a representation for me, Lucas Hu, you'd do something like take the latent vectors for "Age: 19", "School: USC", "Gender: Male", and add those up. In the CDN-RecSys case, you'd get the representation for an ICP by summing up the latent vectors for its website name, industry, and text/image/video bytes data.)
+
+The library can also handle basic implicit feedback collaborative filtering models, if you'd prefer to skip the "hybrid" part.
+
+After installing this library, all I really had to do to create my models was to import some classes from the `LightFM` library, create some `LightFM` model objects, and then pass my own data into the built-in `fit()` function. Tweaking stuff like the SGD learning rate, regularization parameters, etc. was as easy as adding in an extra parameter to the model constructor.
+
+Since I wanted to see if adding the ICP and CDN features actually helped generate more useful recommendations, I went ahead and created 4 different recommendation models:
+
+* Pure CF: No features
+* Hybrid: ICP features only
+* Hybrid: CDN features only
+* Hybrid: All ICP/CDN features
+
+For each model, I used [scikit-optimize](https://scikit-optimize.github.io) to run a hyperparameter search to get the best performance possible. (This turned out to be way more efficient than a stupid grid search.) 
+
+The next section will talk about how I evaluated each of these models to find out which one performed the best.
 
 ### 4. Model Evaluation
 
