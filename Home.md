@@ -40,7 +40,7 @@ It was certainly a lot to take in, but after a while, I felt that I had gained e
 A couple weeks in, my partner let me know that he had received most of the data from the folks in Nanjing in .csv format (about 3GB total). It appeared to be data that was mostly collected from a web crawler that was visiting a bunch of Chinese websites and storing a bunch of information like what CDNs the websites used, how many bytes of text/images/video were on each webpage, and CDN-quality of service statistics like DNS resolution times, packet loss, etc. Since there's already plenty of research on measuring CDN performance, all I really needed were the ICP (internet content provider)-CDN interactions for implicit feedback, as well as some information on the ICPs and CDNs that I could turn into user and item features (to create a hybrid recommendation model).
 
 <p align="center">
-<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/dataset_example.png?raw=true" width="60%" align="middle" alt="Dataset Example Screenshot"/>
+<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/dataset_example.png?raw=true" width="70%" align="middle" alt="Dataset Example Screenshot"/>
 </p>
 
 With the help of [Pandas](https://pandas.pydata.org) (and Google Translate, since all the documentation for the data was in Chinese), I went through the important data tables and kept track of which ICPs used which CDNs (which I turned into an implicit feedback interactions matrix), along with some auxiliary information to use as my user/item content features. The features I kept were: 
@@ -95,7 +95,7 @@ There are a couple key takeaways here. First, notice that the CDN features provi
 It was reassuring to see, however, that adding the ICP features to the model did indeed produce a noticeable increase in performance from the base model. This means that the ICP features I selected were adding some valuable information to the model, and helping the model generate more meaningful CDN recommendations based on the website characteristics in a variety of test cases.
 
 <p align="center">
-<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/icp_features_only.png?raw=true" alt="ICP Features Only Learning Curve" width="60%"/>
+<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/icp_features_only.png?raw=true" alt="ICP Features Only Learning Curve" width="70%"/>
 </p>
 
 The biggest benefit to adding the ICP features, however, turned out to be in the **cold-start** scenario. After evaluating the model's performance in the separate warm-start and cold-start test scenarios, I found that in the warm-start case, adding the ICP features to the base model produced only a small increase in p@5 performance (from 0.159833 to 0.160669). In the cold-start scenarios, though adding the ICP features increased the model's p@5 from 0.152239 to 0.155224), for a performance boost of 2%. (I know, still a pretty small boost -- but better than nothing, right?)
