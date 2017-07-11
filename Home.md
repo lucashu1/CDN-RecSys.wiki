@@ -92,7 +92,7 @@ When all was said and done, and the scikit-optimize commands had all finished do
 
 There are a couple key takeaways here. First, notice that the CDN features provided **zero** performance boost to the pure CF model. In fact, when we remove the CDN features from the all-features model, we actually see a sizable **increase** in performance! That probably means that I didn't do a very good job on my part of selecting characteristic features for the CDNs, or simply that there wasn't much of a pattern at all within the CDN features, which would make them more empty noise than anything else.
 
-It was reassuring to see, however, that adding the ICP features to the model did indeed produce a noticeable increase in performance from the base model. This means that the ICP features I selected were adding some valuable information to the model, and helping the model generate more accurate CDN recommendations based on the website characteristics.
+It was reassuring to see, however, that adding the ICP features to the model did indeed produce a noticeable increase in performance from the base model. This means that the ICP features I selected were adding some valuable information to the model, and helping the model generate more meaningful CDN recommendations based on the website characteristics in a variety of test cases.
 
 <p align="center">
 <img src="https://github.com/lucashu1/CDN-RecSys/blob/master/icp_features_only.png?raw=true" alt="ICP Features Only Learning Curve" width="60%"/>
