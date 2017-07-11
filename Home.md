@@ -25,6 +25,7 @@ My first step, knowing almost nothing about recommender systems except for the 3
 ### 4. Model Evaluation
 
 * Train-test split
+* Metrics: p@5 (because 5 is less than 6 but bigger than 4), AUC
 * Compare models
 * Warm-cold split
 
