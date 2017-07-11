@@ -40,7 +40,7 @@ It was certainly a lot to take in, but after a while, I felt that I had gained e
 A couple weeks in, my partner let me know that he had received most of the data from the folks in Nanjing in .csv format (about 3GB total). It appeared to be data that was mostly collected from a web crawler that was visiting a bunch of Chinese websites and storing a bunch of information like what CDNs the websites used, how many bytes of text/images/video were on each webpage, and CDN-quality of service statistics like DNS resolution times, packet loss, etc. Since there's already plenty of research on measuring CDN performance, all I really needed were the ICP (internet content provider)-CDN interactions for implicit feedback, as well as some information on the ICPs and CDNs that I could turn into user and item features (to create a hybrid recommendation model).
 
 <p align="center">
-<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/dataset_example.png?raw=true" width="65%" align="middle" alt="Dataset Example Screenshot"/>
+<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/dataset_example.png?raw=true" width="60%" align="middle" alt="Dataset Example Screenshot"/>
 </p>
 
 With the help of [Pandas](https://pandas.pydata.org) (and Google Translate, since all the documentation for the data was in Chinese), I went through the important data tables and kept track of which ICPs used which CDNs (which I turned into an implicit feedback interactions matrix), along with some auxiliary information to use as my user/item content features. The features I kept were: 
@@ -116,4 +116,4 @@ Finally, and most importantly, I would want to acquire some **more data** before
 
 I recognize that this project, as well as my own understanding of recommender systems, still has a ways to go; but viewed in terms of a learning experience and not in terms of some sort of CS competition, keeping in mind that I knew almost nothing about recommender systems my first day in the program, I feel that it's been pretty amazing. (It's also exposed me to a lot of other really cool concepts like latent vector representations, which makes me want to learn a lot more about ideas like word2vec.) 
 
-I'm still not completely sure if I'll continue to work on this project in the future. Regardless, I think it's been a great first step toward starting to work on more professional research projects.
+I'm still not completely sure if I'll continue to work on this project in the future; but either way, I think it's been great in terms of preparing me to work on more professional research projects. All things considered, this feels like a pretty good first step!
