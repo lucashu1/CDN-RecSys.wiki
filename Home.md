@@ -37,7 +37,9 @@ It was certainly a lot to take in, but after a while, I felt that I had gained e
 
 A couple weeks in, my partner let me know that he had received most of the data from the folks in Nanjing in .csv format (about 3GB total). It appeared to be data that was mostly collected from a web crawler that was visiting a bunch of Chinese websites and storing a bunch of information like what CDNs the websites used, how many bytes of text/images/video were on each webpage, and CDN-quality of service statistics like DNS resolution times, packet loss, etc. Since there's already plenty of research on measuring CDN performance, all I really needed were the ICP (internet content provider)-CDN interactions for implicit feedback, as well as some information on the ICPs and CDNs that I could turn into user and item features (to create a hybrid recommendation model).
 
-![Dataset Sample Screenshot](https://github.com/lucashu1/CDN-RecSys/blob/master/dataset_example.png?raw=true "Dataset Sample Screenshot")
+<p align="center">
+<img src="https://github.com/lucashu1/CDN-RecSys/blob/master/dataset_example.png?raw=true" width="55%" align="middle" alt="Dataset Example Screenshot"/>
+</p>
 
 With the help of [Pandas](https://pandas.pydata.org) (and Google Translate, since all the documentation for the data was in Chinese), I went through the important data tables and kept track of which ICPs used which CDNs (which I turned into an implicit feedback interactions matrix), along with some auxiliary information to use as my user/item content features. The features I kept were: 
 
@@ -63,7 +65,7 @@ Since I wanted to see if adding the ICP and CDN features actually helped generat
 * Hybrid: CDN features only
 * Hybrid: All ICP/CDN features
 
-For each model, I used [scikit-optimize](https://scikit-optimize.github.io) to run a hyperparameter search to get the best performance possible. (This turned out to be way more efficient than a stupid grid search.) 
+For each model, I used [scikit-optimize](https://scikit-optimize.github.io) to run a smart hyperparameter search to get the best performance possible. (This turned out to be way more efficient than a plain grid search.) 
 
 The next section will talk about how I evaluated each of these models to find out which one performed the best.
 
