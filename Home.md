@@ -108,7 +108,7 @@ This means that even if you're a new user, the model will be able to do more tha
 
 ### 6. Potential Next Steps
 
-If I had more time, I would want to do some extra feature engineering to see if I could pull some meaningful CDN features from the raw data. Perhaps I just transformed the current data wrong; perhaps I need to consider completely different data altogether. Either way, it'd be nice to see some performance jump from adding in features to help characterize each CDN provider.
+If I had more time, I would want to do some extra feature engineering to see if I could pull some actual meaningful CDN features from the raw data. Perhaps I just transformed the current data wrong; perhaps I need to consider completely different data altogether. Either way, it'd be nice to see some performance jump from adding in features to help characterize each CDN provider.
 
 I would also want to see if different models could perform any better than LightFM did in this case. It's possible that creating a more customized CDN-recommendation model that takes CDN performance (e.g. latency, reliability, DNS resolve times, etc.) into account may perform better in the real world than my naive implicit feedback approach. Deep learning seems to all the rage these days, too, so maybe it would be possible to use deep learning to create a new recommendation model as [many others seem to have already done](http://bdsc.lab.uic.edu/docs/survey-critique-deep.pdf).
 
