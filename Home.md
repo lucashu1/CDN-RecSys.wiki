@@ -117,7 +117,7 @@ ICP Features Only | **0.160669** | 0.155224 | **0.883059** | 0.905761
 CDN Features Only | 0.159833 | 0.152239 | 0.88106 | 0.903208
 All ICP/CDN Features | 0.156485 | **0.159701** | 0.882735 | **0.905957**
 
-Interestingly enough, it seems like the cold-start AUCs were consistently better than the warm-start AUCs. I'm not entirely sure why this happened, but for now, I'll chalk it up to the random chance and the fact that my dataset was pretty limited in size (which I'll touch on later). Comparing the ICP-features-only model to the all-features model, it also seems like adding in the CDN features to the ICP-features-only model did actually help in the cold-start case, so perhaps there is hope for the CDN features being more than white noise.
+Interestingly enough, it seems like the cold-start AUC scores were consistently better than the warm-start AUC scores. I'm not entirely sure why this happened, but for now, I'll chalk it up to the random chance and the fact that my dataset was pretty limited in size (which I'll touch on later). Comparing the ICP-features-only model to the all-features model, it also seems like adding in the CDN features to the ICP-features-only model did actually help in the cold-start case, so perhaps there is hope for the CDN features being more than white noise.
 
 ### 6. Potential Next Steps
 
