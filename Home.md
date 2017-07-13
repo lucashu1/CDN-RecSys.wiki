@@ -108,7 +108,7 @@ This result was somewhat expected because in the cold-start case, in which the r
 
 This means that even if you're a new user, the model will be able to do more than simply show you a New York Times best seller list. (I wonder what's topping "Hardcover Fiction" these days?)
 
-If you're curious, here are the full cold-start vs. warm-start test results for the rest of the models:
+If you're curious, here are the full cold-start vs. warm-start test results for all four models:
 
 Model | Warm-start p@5 | Cold-start p@5 | Warm-start AUC | Cold-start AUC
 --- | --- | --- | --- | ---
