@@ -87,7 +87,7 @@ Finally, I went back and analyzed the train-test split to see which `test` users
 
 When all was said and done, and the scikit-optimize commands had all finished doing their thing, here are the optimal overall test p@5 scores that I got for each model:
 
-Model | Test p@5 | Test AUC
+Model | Overall Test p@5 | Overall Test AUC
 --- | --- | ---
 No Features (Pure CF) | 0.157105 | 0.887442
 **ICP Features Only** | **0.158713** | **0.891215**
@@ -108,9 +108,20 @@ This result was somewhat expected because in the cold-start case, in which the r
 
 This means that even if you're a new user, the model will be able to do more than simply show you a New York Times best seller list. (I wonder what's topping "Hardcover Fiction" these days?)
 
+If you're curious, here are the cold-start vs. warm-start test results for the rest of the models:
+
+Model | Warm-start p@5 | Cold-start p@5 | Warm-start AUC | Cold-start AUC
+--- | --- | --- | --- | ---
+No Features (Pure CF) | 0.159833 | 0.152239 | 0.87871 | 0.903017
+ICP Features Only | **0.160669** | 0.155224 | **0.883059** | 0.905761
+CDN Features Only | 0.159833 | 0.152239 | 0.88106 | 0.903208
+All ICP/CDN Features | 0.156485 | **0.159701** | 0.882735 | **0.905957**
+
+Interestingly enough, it seems like the cold-start AUCs were consistently better than the warm-start AUCs. I'm not entirely sure why this happened, but for now, I'll chalk it up to the random chance and the fact that my dataset was pretty limited in size (which I'll touch on later). Comparing the ICP-features-only model to the all-features model, it also seems like adding in the CDN features to the ICP-features-only model did actually help in the cold-start case, so perhaps there is hope for the CDN features being more than white noise.
+
 ### 6. Potential Next Steps
 
-If I had more time, I would want to do some extra feature engineering to see if I could pull some actual meaningful CDN features from the raw data. Perhaps I just transformed the current data wrong; perhaps I need to consider completely different data altogether. Either way, it'd be nice to see some performance jump from adding in features to help characterize each CDN provider.
+If I had more time, I would still want to do some extra feature engineering to see if I could pull more actual meaningful CDN features from the raw data. Perhaps I just transformed the current data wrong; perhaps I need to consider completely different data altogether. Either way, it'd be nice to see some performance jump in the warm-start case from adding in features to help characterize each CDN provider. I'd also want to look into doing some extra feature engineering on the ICP features too, because I'm sure there's still room to improve there.
 
 I would also want to see if different models could perform any better than LightFM did in this case. It's possible that creating a more customized CDN-recommendation model that takes CDN performance (e.g. latency, reliability, DNS resolve times, etc.) into account may perform better in the real world than my naive implicit feedback approach. Deep learning seems to all the rage these days, too, so maybe it would be possible to use deep learning to create a new recommendation model as [many others seem to have already done](http://bdsc.lab.uic.edu/docs/survey-critique-deep.pdf).
 
