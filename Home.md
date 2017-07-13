@@ -87,14 +87,16 @@ Finally, I went back and analyzed the train-test split to see which `test` users
 
 When all was said and done, and the scikit-optimize commands had all finished doing their thing, here are the optimal overall test p@5 scores that I got for each model:
 
-* No features (pure CF): 0.157105
-* ICP features only: **0.158713** (top score)
-* CDN features only: 0.157105
-* All ICP/CDN features: 0.157641
+Model | Test p@5 | Test AUC
+--- | --- | ---
+No Features (Pure CF) | 0.157105 | 0.887442
+**ICP Features Only** | **0.158713** | **0.891215**
+CDN Features Only | 0.157105 | 0.889017
+All ICP/CDN Features | 0.157641 | 0.891078
 
-There are a couple key takeaways here. First, notice that the CDN features provided **zero** performance boost to the pure CF model. In fact, when we remove the CDN features from the all-features model, we actually see a sizable **increase** in performance! That probably means that I didn't do a very good job on my part of selecting characteristic features for the CDNs, or simply that there wasn't much of a pattern at all within the CDN features, which would make them more empty noise than anything else.
+There are a couple key takeaways here. First, notice that the CDN features provided **zero** p@k performance boost to the pure CF model. In fact, when we remove the CDN features from the all-features model, we actually see a sizable **increase** in performance! That probably means that I didn't do a very good job on my part of selecting characteristic features for the CDNs, or simply that there wasn't much of a pattern at all within the CDN features, which would make them more empty noise than anything else.
 
-It was reassuring to see, however, that adding the ICP features to the model did indeed produce a noticeable increase in overall performance from the base model. This means that the ICP features I selected were adding some valuable information to the model, and helping the model generate more meaningful CDN recommendations based on the website characteristics in a variety of test cases.
+It was reassuring to see, however, that adding the ICP features to the model did indeed produce a noticeable increase in overall performance from the base model. Based on these results, it seems like the ICP-features-only model was the best performing model out of the four that I tested. This means that the ICP features I selected were adding some valuable information to the model, and helping the model generate more meaningful CDN recommendations based on the website characteristics in a variety of test cases.
 
 <p align="center">
 <img src="https://github.com/lucashu1/CDN-RecSys/blob/master/icp_features_only.png?raw=true" alt="ICP Features Only Learning Curve" width="70%"/>
