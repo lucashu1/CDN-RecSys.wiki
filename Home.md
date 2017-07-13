@@ -112,7 +112,7 @@ If you're curious, here are the cold-start vs. warm-start test results for the r
 
 Model | Warm-start p@5 | Cold-start p@5 | Warm-start AUC | Cold-start AUC
 --- | --- | --- | --- | ---
-No Features | 0.159833 | 0.152239 | 0.87871 | 0.903017
+No Features (Pure CF) | 0.159833 | 0.152239 | 0.87871 | 0.903017
 ICP Features Only | **0.160669** | 0.155224 | **0.883059** | 0.905761
 CDN Features Only | 0.159833 | 0.152239 | 0.88106 | 0.903208
 All ICP/CDN Features | 0.156485 | **0.159701** | 0.882735 | **0.905957**
